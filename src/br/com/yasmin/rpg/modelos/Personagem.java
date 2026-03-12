@@ -4,7 +4,7 @@ public class Personagem {
     private String nome;
     private int nivel;
     private int vida;
-    private String poder_especial = "Bloqueado";
+    private String poderEspecial = "Bloqueado";
 
 
     public Personagem(String nome, int nivel, int vida) {
@@ -26,7 +26,7 @@ public class Personagem {
     {
         return "Oi, eu sou um personagem";
     }
-    public String getPoder_especial() {
-        return poder_especial;
+    public String getPoderespecial() {
+        return poderEspecial;
     }
 }
