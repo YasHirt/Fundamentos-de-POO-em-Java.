@@ -191,3 +191,128 @@ Mago mago = (Mago) p;
 System.out.println(mago.mana);
 ````
 Nesse caso, a referência passa a ser tratada como um Mago, permitindo o acesso aos seus atributos específicos.
+## Herança
+A próxima linha demonstra um dos conceitos iniciais de POO, o conceito de herança:
+
+````
+  System.out.println(m.apresentacao());
+````
+Recordamos que o objeto m possui Mago como *tipo de referência* e como *tipo de objeto*, ou seja, implementação e escopo de métodos e atributos são definidos por Mago.
+No entanto, a classe Mago não possui explicitamente o método apresentacao().
+
+O código compila normalmente justamente porque Mago é classe filha de Personagem, tendo, assim, herdado o método apresentação().
+
+A implementação é da classe Personagem porque Mago não fez um @override, se assim tivesse feito, Mago definiria a implementação de apresentação().
+
+## Downcasting
+Recordemos a seguinte linha de código comentada:
+````
+//p.usarMagia();
+````
+O objeto p possui Personagem como *tipo de referência* (Define acesso/escopo) e Mago como *tipo real do objeto.*
+Visto que usarMagia() existe apenas em Mago, é natural que a linha comentada não compile, uma vez que o tipo de Referência (Personagem), não conhece tal método.
+No entanto, há uma maneira de tratar esse objeto como sendo do tipo *Mago*.
+
+## Conhecendo o instanceof:
+A palavra reservada (operador) instanceof serve para verificar se o objeto é instância da classe ou de alguma subclasse dela.
+Exemplo:
+````
+System.out.println(p instanceof Mago);
+System.out.println(p instanceof Personagem);
+````
+O resultado de ambas as linhas de código é true.
+Pelo tipo real do objeto ser *Mago*, apesar do tipo de referência ser *Personagem*, a classe do objeto ainda é Mago.
+````
+System.out.println(p.getClass());
+````
+retorna
+````
+class br.com.yasmin.rpg.modelos.Mago
+````
+Bom, verificamos com segurança que o objeto p, pertencente a classe Mago, é uma instância de Mago, apesar do tipo da variável ser Personagem.
+Assim, podemos realizar o *Downcasting* que consiste em tratar p como se o tipo de referência fosse Mago. Dessa maneira, teremos acesso aos métodos implementados apenas em Mago.
+````
+ if (p instanceof Mago) {
+   System.out.println(( (Mago) p).usarMagia());
+   }
+````
+Resultado:
+````
+Mago usa magia poderosa
+````
+## Possíveis melhorias para próximas versões
+
+Este projeto foi desenvolvido com foco didático, demonstrando conceitos fundamentais da Programação Orientada a Objetos em Java.
+
+No entanto, existem diversas melhorias e evoluções possíveis que poderiam tornar o design do sistema mais robusto e mais próximo de um projeto real.
+
+Algumas dessas melhorias estão planejadas para versões futuras do projeto.
+
+---
+
+### Classes Abstratas
+
+Atualmente, a classe `Personagem` pode ser instanciada diretamente:
+
+````
+Personagem p = new Personagem(...);
+````
+
+Entretanto, em um sistema de RPG real, normalmente não faz sentido existir um *"Personagem genérico"*.
+
+Uma possível melhoria seria transformar `Personagem` em uma **classe abstrata**:
+
+````
+public abstract class Personagem
+
+````
+Com isso:
+
+- a classe não poderia mais ser instanciada diretamente
+- passaria a funcionar apenas como **base para subclasses**
+- certos métodos poderiam ser declarados como **abstratos**, obrigando cada subclasse a fornecer sua própria implementação
+
+---
+
+### Interfaces
+
+Outra evolução natural do projeto seria a introdução de **interfaces**.
+
+Interfaces permitem definir **comportamentos que diferentes classes podem compartilhar**, independentemente da hierarquia de herança.
+
+Por exemplo, poderíamos criar uma interface como:
+
+````
+public interface Conjurador {
+void usarMagia();
+}
+````
+
+Nesse caso, qualquer classe que implemente essa interface seria capaz de usar magia.
+
+Isso permitiria que outros personagens mágicos também existissem no futuro, como:
+
+- `Feiticeiro`
+- `Clérigo`
+- `Necromante`
+
+---
+
+### Métodos Estáticos
+
+Outra possível melhoria seria a introdução de *métodos estáticos* para representar comportamentos que pertencem à classe como um todo, e não a um objeto específico.
+
+
+---
+
+### Evolução contínua
+Novas versões podem incluir outros conceitos importantes da orientação a objetos, como:
+
+- classes abstratas
+- interfaces
+- métodos estáticos
+- melhores práticas de encapsulamento
+- padrões de projeto simples
+
+O objetivo é que o projeto evolua gradualmente conforme novos conceitos forem sendo estudado.
+

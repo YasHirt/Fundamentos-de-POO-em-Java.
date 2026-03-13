@@ -9,18 +9,21 @@ public class Main {
         Mago m = new Mago("Fern", 1, 10, 50);
 
         System.out.println(p.atacar()); //Polimorfismo dinâmico
+
         //p.usarMagia() //Quem define o acesso é o tipo de referência.
 
         System.out.println(p.getPoderespecial()); //field hiding e shadowing
 
-        //System.out.println(p.mana); -> Não funciona porque quem define o acesso é o tipo de referencia
+        //System.out.println(p.mana); -> Não funciona porque quem define o acesso é o tipo de referência
 
-        System.out.println(m.atacar()); //polimorfismo
         System.out.println(m.apresentacao()); //herança
 
         if (p instanceof Mago) {
             System.out.println(( (Mago) p).usarMagia());
             //Agora funciona, por conta de downcasting
         }
+        System.out.println(p instanceof Mago);
+        System.out.println(p instanceof Personagem);
+        System.out.println(p.getClass());
     }
 }

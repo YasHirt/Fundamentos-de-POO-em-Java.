@@ -16,11 +16,6 @@ public class Mago extends  Personagem{
     {
         return "Mago usa magia poderosa";
     }
-    public int getMana()
-    {
-        return mana;
-    }
-
 //    @Override
 //    public String getPoderespecial() {
 //        return poderEspecial;
